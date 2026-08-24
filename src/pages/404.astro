@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { SITE } from '../consts'
+---
+<BaseLayout title="Stránka tu není | Instalatérství JB" description="Ztratili jste se. Zavolejte, poradím.">
+  <section class="py-24 text-center">
+    <div class="mx-auto max-w-xl px-6">
+      <p class="text-6xl font-bold text-brand-600">404</p>
+      <h1 class="mt-4 text-2xl font-bold text-slate-900">Tahle stránka tu není</h1>
+      <p class="mt-3 text-slate-600">
+        Možná jsem ji odstranil, nebo jste překlepli odkaz. Když něco potřebujete, nejjednodušší je zavolat.
+      </p>
+      <a
+        href={`tel:${SITE.phoneHref}`}
+        class="mt-6 inline-flex items-center gap-2 rounded-lg bg-accent-500 px-5 py-3 font-semibold text-white hover:bg-accent-600"
+      >
+        {SITE.phoneDisplay}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

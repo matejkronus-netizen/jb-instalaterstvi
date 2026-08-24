@@ -1,0 +1,175 @@
+---
+// Značky, s nimiž JB běžně dělá. Loga jsou v public/logos/, oříznutá na těsno.
+//
+// PŘED NASAZENÍM:
+// 1) Zeptej se JB, se kterými značkami reálně dělá, ať tam nejsou fiktivní.
+// 2) Pokud chceš přidat / ubrat značku, hoď PNG do public/logos/ a přidej řádek.
+//
+// PROČ TAKHLE:
+// Dvě identické sady vedle sebe, animace jen přes transform. Animace se
+// spustí AŽ po načtení všech log, jinak při dokončení loadování druhé sady
+// dojde k přepočtu šířky a škubnutí.
+
+const brands = [
+  { name: 'Vaillant', src: '/logos/vaillant.png' },
+  { name: 'Protherm', src: '/logos/protherm.png' },
+  { name: 'Buderus', src: '/logos/buderus.png' },
+  { name: 'Wilo', src: '/logos/wilo.png' },
+  { name: 'Grundfos', src: '/logos/grundfos.png' },
+  { name: 'Rehau', src: '/logos/rehau.png' },
+]
+---
+<section class="border-y border-slate-200 bg-white py-8 sm:py-10" data-reveal>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <p class="text-center text-xs font-semibold uppercase tracking-widest text-slate-500">
+      Dělám s osvědčenými značkami
+    </p>
+  </div>
+
+  <div
+    class="marquee relative mt-6 h-14 overflow-hidden sm:h-16"
+    role="marquee"
+    aria-label="Značky, s nimiž spolupracuji"
+  >
+    <!-- Fade na okrajích -->
+    <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white to-transparent sm:w-24"></div>
+    <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-white to-transparent sm:w-24"></div>
+
+    <div class="marquee-track" data-marquee-track>
+      <ul class="marquee-set">
+        {brands.map((b) => (
+          <li class="marquee-item">
+            <img
+              src={b.src}
+              alt={`Logo ${b.name}`}
+              loading="eager"
+              decoding="async"
+              class="marquee-logo"
+            />
+          </li>
+        ))}
+      </ul>
+      <ul class="marquee-set" aria-hidden="true">
+        {brands.map((b) => (
+          <li class="marquee-item">
+            <img
+              src={b.src}
+              alt=""
+              loading="eager"
+              decoding="async"
+              class="marquee-logo"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .marquee {
+    /* Izolujeme tenhle prvek od zbytku stránky — browser nemusí při jeho
+       překreslení sahat ven, což odstraní cukání při scrollování jinde. */
+    contain: layout paint style;
+  }
+
+  .marquee-track {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: flex;
+    width: max-content;
+    height: 100%;
+    will-change: transform;
+    /* Výchozí stav: animace vypnutá, čekáme na načtení log. */
+    visibility: hidden;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+  }
+
+  .marquee-track.is-ready {
+    visibility: visible;
+    animation: marquee 32s linear infinite;
+  }
+
+  .marquee:hover .marquee-track.is-ready,
+  .marquee:focus-within .marquee-track.is-ready {
+    animation-play-state: paused;
+  }
+
+  .marquee-set {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+
+  .marquee-item {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    margin: 0 1.5rem;
+  }
+  @media (min-width: 640px) {
+    .marquee-item {
+      margin: 0 2.5rem;
+    }
+  }
+
+  .marquee-logo {
+    display: block;
+    height: 2.75rem;   /* h-11 */
+    width: auto;
+    max-width: 160px;
+    object-fit: contain;
+  }
+  @media (min-width: 640px) {
+    .marquee-logo {
+      height: 3.5rem;  /* h-14 */
+    }
+  }
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      visibility: visible;
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Animaci spustíme, až jsou všechny obrázky v tracku načtené a dekódované.
+  // Jinak by se při dokončení loadování druhé sady změnil její rozměr,
+  // cílová pozice -50 % by se posunula a animace by na začátku cukla.
+  const track = document.querySelector('[data-marquee-track]')
+  if (track) {
+    const imgs = Array.from(track.querySelectorAll('img'))
+
+    const ready = (img: HTMLImageElement) =>
+      img.complete && img.naturalWidth > 0
+        ? Promise.resolve()
+        : new Promise<void>((res) => {
+            img.addEventListener('load', () => res(), { once: true })
+            img.addEventListener('error', () => res(), { once: true })
+          })
+
+    Promise.all(imgs.map(ready)).then(() => {
+      // Dvakrát requestAnimationFrame: první frame po aplikaci visibility,
+      // druhý pro rozběhnutí animace — vyhne se prvotnímu layoutu.
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => track.classList.add('is-ready'))
+      )
+    })
+
+    // Záložní plán: kdyby se něco zaseklo, animaci nahodíme po 1.5 s,
+    // ať už se vidí aspoň něco.
+    window.setTimeout(() => track.classList.add('is-ready'), 1500)
+  }
+</script>

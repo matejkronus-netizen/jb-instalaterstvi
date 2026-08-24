@@ -1,0 +1,54 @@
+---
+const services = [
+  {
+    title: 'Instalatérské práce',
+    desc: 'Rozvody vody a odpadů, výměny baterií, WC, van a sprchových koutů. Rekonstrukce koupelen a bytových jader.',
+    bullets: ['Voda a kanalizace', 'Baterie a sanity', 'Rekonstrukce koupelen'],
+  },
+  {
+    title: 'Topení a kotle',
+    desc: 'Montáž a výměna plynových kotlů, podlahového topení a radiátorů. Kondenzační kotle, tlakové zkoušky.',
+    bullets: ['Plynové kotle na klíč', 'Podlahové topení', 'Radiátory a rozvody'],
+  },
+  {
+    title: 'Plyn a revize',
+    desc: 'Rozvody plynu v bytě i domě, plynové přípojky, revize a zprovoznění. Spolupráce s revizními techniky.',
+    bullets: ['Vnitřní plynovody', 'Plynové přípojky', 'Revize a dokumentace'],
+  },
+  {
+    title: 'Havárie a opravy',
+    desc: 'Prasklá trubka, ucpaný odpad, netěsný kotel. Rychlý výjezd v Plzni a okolí, většinou stejný den.',
+    bullets: ['Výjezdy po Plzni', 'Opravy na počkání', 'Po dohodě i večer'],
+  },
+]
+---
+<section id="sluzby" class="py-16 sm:py-20 bg-white">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div data-reveal class="max-w-2xl">
+      <p class="text-sm font-semibold uppercase tracking-widest text-brand-600">Co dělám</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+        Voda, topení a plyn pod jedním telefonem
+      </h2>
+      <p class="mt-4 text-lg text-slate-600">
+        Nemusíte shánět tři řemeslníky. Zaměřím, navrhnu, objednám materiál a udělám.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {services.map((s) => (
+        <div data-reveal class="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-brand-300 hover:shadow-md">
+          <h3 class="text-xl font-semibold text-slate-900">{s.title}</h3>
+          <p class="mt-2 text-slate-600">{s.desc}</p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-700">
+            {s.bullets.map((b) => (
+              <li class="flex items-start gap-2">
+                <svg class="mt-0.5 h-4 w-4 flex-none text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

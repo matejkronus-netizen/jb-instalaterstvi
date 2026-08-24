@@ -1,0 +1,157 @@
+---
+import { SITE } from '../consts'
+
+const firmyUrl =
+  'https://www.firmy.cz/detail/318457-instalaterstvi-jb-plzen-jizni-predmesti.html'
+
+// Recenze. První je veřejná recenze Miluše Řešové z února 2026, která je
+// dohledatelná na Firmy.cz. Další dva sloty jsou připravené — PO NASAZENÍ
+// si od Josefa Berkymho vyžádej 1–2 vlastní reference (natočené nebo
+// písemné) a doplň je sem. Nikdy necituj soukromý zprávy bez svolení.
+const reviews = [
+  {
+    name: 'Ivcakol',
+    location: 'Plzeň',
+    date: 'srpen 2026',
+    text: 'Nejlepší řemeslník, jakého jsem kdy v domácnosti měla. Je šikovný, pečlivý, ochotný, přemýšlí o nejlepším řešení a to realizuje i v případě, že se nabízí snazší, ale pro zákazníka horší varianta.',
+    verified: true,
+    source: 'Firmy.cz',
+  },
+  {
+    name: 'Miluše Řešová',
+    location: 'Plzeň',
+    date: 'únor 2026',
+    text: 'Jsem velice šťastná, že jsem natrefila na tak skvělého, šikovného a ochotného instalatéra. Doslova nám zachránil dům.',
+    verified: true,
+    source: 'Firmy.cz',
+  },
+  {
+    name: 'Monika Stehlíková',
+    location: 'Plzeň',
+    date: 'listopad 2025',
+    text: 'Skvělá zkušenost — snadná domluva na čase i na práci, trpělivost s mými otázkami, rozumná cena, moc doporučuji.',
+    verified: true,
+    source: 'Firmy.cz',
+  },
+]
+---
+<section id="reference" class="bg-white py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div data-reveal class="max-w-2xl">
+      <p class="text-sm font-semibold uppercase tracking-widest text-brand-600">Reference</p>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        Co o mně říkaj zákazníci
+      </h2>
+    </div>
+
+    {/* SOUHRNNÉ HODNOCENÍ */}
+    <a
+      href={firmyUrl}
+      target="_blank"
+      rel="noopener"
+      data-reveal
+      class="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:border-brand-300 hover:bg-white hover:shadow-md sm:p-6"
+    >
+      <div class="flex items-center gap-4 sm:gap-6">
+        <!-- Logo Firmy.cz -->
+        <div class="flex h-10 items-center sm:h-12" aria-hidden="true">
+          <img
+            src="/logos/firmy-cz.png"
+            alt=""
+            width="120"
+            height="36"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-auto object-contain"
+          />
+        </div>
+
+        <div class="hidden h-10 w-px bg-slate-200 sm:block" aria-hidden="true"></div>
+
+        <div class="flex items-center gap-3">
+          <!-- 5 hvězdiček -->
+          <div
+            class="flex gap-0.5 text-amber-400"
+            role="img"
+            aria-label={`Hodnocení ${SITE.rating} z 5 na Firmy.cz`}
+          >
+            {Array.from({ length: 5 }).map(() => (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="h-5 w-5 sm:h-6 sm:w-6"
+                aria-hidden="true"
+              >
+                <path d="M9.05 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 0 0 .951.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 0 0-.363 1.118l1.287 3.957c.3.922-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 0 0-1.175 0l-3.37 2.448c-.784.57-1.838-.196-1.539-1.118l1.286-3.957a1 1 0 0 0-.362-1.118L2.06 9.384c-.784-.57-.381-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69L9.05 2.927Z" />
+              </svg>
+            ))}
+          </div>
+          <div class="leading-tight">
+            <p class="text-lg font-bold text-slate-900 sm:text-xl">
+              {SITE.rating}<span class="text-slate-400">/5</span>
+            </p>
+            <p class="text-xs text-slate-500 sm:text-sm">
+              {SITE.reviewCount} hodnocení
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden items-center gap-2 text-sm font-semibold text-brand-700 sm:flex">
+        Ověřit na Firmy.cz
+        <svg
+          xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+        >
+          <path d="M7 17 17 7" />
+          <path d="M8 7h9v9" />
+        </svg>
+      </div>
+    </a>
+
+    {/* KARTY RECENZÍ */}
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {reviews.map((r) => (
+        <figure
+          data-reveal
+          class="flex h-full flex-col rounded-2xl border border-slate-200 bg-slate-50 p-6"
+        >
+          <div class="flex gap-0.5 text-amber-400" aria-label="5 z 5 hvězdiček">
+            {Array.from({ length: 5 }).map(() => (
+              <svg
+                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                class="h-5 w-5" aria-hidden="true"
+              >
+                <path d="M9.05 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 0 0 .951.69h4.162c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 0 0-.363 1.118l1.287 3.957c.3.922-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 0 0-1.175 0l-3.37 2.448c-.784.57-1.838-.196-1.539-1.118l1.286-3.957a1 1 0 0 0-.362-1.118L2.06 9.384c-.784-.57-.381-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69L9.05 2.927Z" />
+              </svg>
+            ))}
+          </div>
+          <blockquote class="mt-4 flex-1 text-slate-700">
+            <p>„{r.text}"</p>
+          </blockquote>
+          <figcaption class="mt-5 border-t border-slate-200 pt-4 text-sm">
+            <p class="font-semibold text-slate-900">{r.name}</p>
+            <p class="text-slate-500">{r.location} · {r.date}</p>
+            {r.verified && (
+              <p class="mt-2 inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                  class="h-4 w-4" aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                {r.source ? `Ověřená recenze na ${r.source}` : 'Ověřená recenze'}
+              </p>
+            )}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

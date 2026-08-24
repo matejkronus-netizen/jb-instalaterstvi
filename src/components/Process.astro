@@ -1,0 +1,28 @@
+---
+const steps = [
+  { n: '01', t: 'Zavoláte', d: 'Řeknete, co se děje. Většinou se domluvíme do 24 hodin, u havárie hned.' },
+  { n: '02', t: 'Přijedu se podívat', d: 'Zaměřím, řeknu rovinu, kolik to bude stát a jak dlouho to potrvá. Bez příplatku za příjezd.' },
+  { n: '03', t: 'Udělám práci', d: 'Přivezu materiál, udělám rozvody, zapojím, otestuji. Po sobě uklidím.' },
+  { n: '04', t: 'Předám a zaúčtuji', d: 'Předávací protokol, faktura, záruka. Když je něco v nepořádku, přijedu opravit.' },
+]
+---
+<section id="postup" class="py-16 sm:py-20 bg-slate-50">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div data-reveal class="max-w-2xl">
+      <p class="text-sm font-semibold uppercase tracking-widest text-brand-600">Jak to funguje</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+        Čtyři kroky od hovoru k instalaci
+      </h2>
+    </div>
+
+    <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((s) => (
+        <li data-reveal class="relative rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+          <span class="text-3xl font-bold text-brand-200">{s.n}</span>
+          <h3 class="mt-2 text-lg font-semibold text-slate-900">{s.t}</h3>
+          <p class="mt-2 text-sm text-slate-600">{s.d}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+---
+const faq = [
+  {
+    q: 'Jak rychle přijedete?',
+    a: 'U běžných zakázek se domluvíme do 24 hodin od zavolání. U havárií (prasklá voda, únik plynu) se snažím přijet stejný den, podle lokality v Plzni to bývá do dvou hodin.',
+  },
+  {
+    q: 'Působíte i mimo Plzeň?',
+    a: 'Ano, jezdím po Plzni a blízkém okolí - zejména Vejprnice, Vochov, Město Touškov, Chrást, Starý Plzenec, Šťáhlavy a další obce do cca 20 km. Na konkrétním místu se domluvíme po telefonu.',
+  },
+  {
+    q: 'Kolik to bude stát?',
+    a: 'Cenu řeknu až po zaměření, nikdy nenaslepo. Orientačně vám po telefonu můžu říct rozpětí. Na místě sepíšu, co bude potřeba, a dostanete jasnou cenovou nabídku. Bez odsouhlasení práce nezapočnu.',
+  },
+  {
+    q: 'Objednáte i materiál?',
+    a: 'Ano. Většinu běžného materiálu vozím s sebou. Na větší zakázku (kotel, podlahové topení, vana) ji objednám u svých dodavatelů a domluvíme termín, aby na sebe všechno navazovalo.',
+  },
+  {
+    q: 'Dáváte záruku?',
+    a: 'Na práci dávám záruku 24 měsíců, na zařízení podle záruky výrobce. Pokud by se něco po čase pokazilo na mé straně, přijedu opravit bez dohadů.',
+  },
+  {
+    q: 'Berete karty nebo fakturujete?',
+    a: 'Hotově, převodem, případně fakturou pro firmy a SVJ. Platební terminál zatím neberu.',
+  },
+]
+---
+<section id="faq" class="py-16 sm:py-20 bg-slate-50">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6">
+    <div data-reveal>
+      <p class="text-sm font-semibold uppercase tracking-widest text-brand-600">Časté otázky</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+        Na co se lidi ptaj nejčastějc
+      </h2>
+    </div>
+
+    <div class="mt-8 space-y-3">
+      {faq.map((item) => (
+        <details data-reveal class="group rounded-xl bg-white p-5 ring-1 ring-slate-200 open:ring-brand-300">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900">
+            {item.q}
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-none text-slate-400 transition group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="mt-3 text-slate-600">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
