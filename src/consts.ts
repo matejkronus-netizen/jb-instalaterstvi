@@ -20,7 +20,7 @@ export const SITE = {
 }
 
 // Nahraď svým Web3Forms access key po registraci na web3forms.com
-export const WEB3FORMS_KEY = 'YOUR-WEB3FORMS-ACCESS-KEY'
+export const WEB3FORMS_KEY = '7bf53173-3e33-42b0-b09b-aa20bd7ca840'
 
 // WhatsApp číslo pro plovoucí tlačítko (formát bez mezer, s 420)
 // TODO: pokud JB nechce WhatsApp, odstraň FloatingWhatsApp v BaseLayout
