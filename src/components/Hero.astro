@@ -1,7 +1,12 @@
 ---
 import { Image } from 'astro:assets'
 import heroPlumber from '../assets/hero-plumber.jpg'
-import { SITE, WEB3FORMS_KEY } from '../consts'
+import { SITE, WEB3FORMS_KEY, FORM_REDIRECT } from '../consts'
+
+const formAction = 'https://api.web3forms.com/submit'
+const isConfigured = WEB3FORMS_KEY && !WEB3FORMS_KEY.includes('YOUR-')
+// Web3Forms potřebuje ABSOLUTNÍ URL, relativní "/dekujeme/" ignoruje.
+const redirectURL = new URL(FORM_REDIRECT, Astro.site ?? 'https://jb-instalaterstvi.netlify.app').toString()
 ---
 <section id="top" class="relative bg-slate-950 text-white">
   <div class="mx-auto grid max-w-6xl gap-0 lg:grid-cols-12">
@@ -21,7 +26,7 @@ import { SITE, WEB3FORMS_KEY } from '../consts'
 
       <p class="mt-5 max-w-xl text-lg text-slate-200">
         Instalatérství, topenářství a plynařina v Plzni. Přijedu, opravím, nainstaluju.
-        14 hodnocení na Firmy.cz na 5,0 — 2. místo v Plzni.
+        {SITE.reviewCount} hodnocení na Firmy.cz na průměr {SITE.rating} hvězdiček.
       </p>
 
       <!-- HLAVNÍ CTA: VELKÉ VOLÁNÍ -->
@@ -47,32 +52,30 @@ import { SITE, WEB3FORMS_KEY } from '../consts'
             {SITE.phoneDisplay}
           </span>
           <span class="mt-0.5 block text-xs text-accent-50/90">
-            Příjem zakázek nonstop · víkendy po dohodě
+            {SITE.emergencyNote}
           </span>
         </span>
       </a>
-
 
       <!-- Trust řádek -->
       <dl class="mt-6 grid max-w-md grid-cols-3 gap-4 text-center">
         <div class="rounded-xl bg-white/5 px-2 py-3 ring-1 ring-white/10">
           <dt class="text-[11px] uppercase tracking-wider text-slate-400">Hodnocení</dt>
-          <dd class="mt-1 text-lg font-bold text-white">5,0<span class="text-sm text-slate-400">/5</span></dd>
+          <dd class="mt-1 text-lg font-bold text-white">{SITE.rating}<span class="text-sm text-slate-400">/5</span></dd>
         </div>
         <div class="rounded-xl bg-white/5 px-2 py-3 ring-1 ring-white/10">
           <dt class="text-[11px] uppercase tracking-wider text-slate-400">Recenzí</dt>
-          <dd class="mt-1 text-lg font-bold text-white">14</dd>
+          <dd class="mt-1 text-lg font-bold text-white">{SITE.reviewCount}</dd>
         </div>
         <div class="rounded-xl bg-white/5 px-2 py-3 ring-1 ring-white/10">
-          <dt class="text-[11px] uppercase tracking-wider text-slate-400">zkušeností</dt>
-          <dd class="mt-1 text-lg font-bold text-white">10 let</dd>
+          <dt class="text-[11px] uppercase tracking-wider text-slate-400">Zkušeností</dt>
+          <dd class="mt-1 text-lg font-bold text-white">{SITE.yearsOnMarket} let</dd>
         </div>
       </dl>
     </div>
 
     <!-- PRAVÝ SLOUPEC: fotka + formulář -->
     <div class="relative order-2 lg:col-span-5">
-      <!-- Fotka jako pozadí pravého sloupce na desktopu -->
       <Image
         src={heroPlumber}
         alt="Instalatér při práci v koupelně"
@@ -84,20 +87,19 @@ import { SITE, WEB3FORMS_KEY } from '../consts'
         loading="eager"
         fetchpriority="high"
       />
-      <!-- gradient na rozhraní, aby text přecházel plynule -->
-      <div class="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-slate-950 via-slate-950/30 to-transparent lg:block"></div>
+      <div class="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-slate-950 via-slate-950/30 to-slate-950/20 lg:block"></div>
 
-      <!-- Formulář: na desktopu absolutně vycentrovanej do pravýho sloupce,
-           na mobilu jištěnej v toku. -->
       <div class="relative px-4 pb-16 sm:px-6 lg:absolute lg:inset-0 lg:flex lg:items-center lg:p-8 lg:pl-4">
         <form
-          action="https://api.web3forms.com/submit"
+          action={formAction}
           method="POST"
           class="w-full rounded-2xl bg-white/95 p-5 shadow-2xl ring-1 ring-white/20 backdrop-blur-md sm:p-6"
         >
           <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
           <input type="hidden" name="subject" value={`Nová poptávka – ${SITE.name}`} />
           <input type="hidden" name="from_name" value={SITE.name} />
+          {/* ABSOLUTNÍ URL — bez toho Web3Forms ukáže svou vlastní hlášku */}
+          <input type="hidden" name="redirect" value={redirectURL} />
           <input type="text" name="humbug" class="absolute -left-[9999px]" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <p class="text-xs font-semibold uppercase tracking-widest text-brand-700">
@@ -143,6 +145,11 @@ import { SITE, WEB3FORMS_KEY } from '../consts'
 
           <p class="mt-3 text-center text-xs text-slate-500">
             Odesláním souhlasíte se zavoláním zpět.
+            {!isConfigured && (
+              <span class="mt-2 block rounded-md bg-amber-50 px-2 py-1.5 text-[11px] text-amber-800 ring-1 ring-amber-200">
+                Demo režim — před ostrým spuštěním doplň Web3Forms klíč.
+              </span>
+            )}
           </p>
         </form>
       </div>

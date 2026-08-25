@@ -1,5 +1,6 @@
 ---
-import { SITE, WEB3FORMS_KEY } from '../consts'
+import { SITE, WEB3FORMS_KEY, FORM_REDIRECT } from '../consts'
+const redirectURL = new URL(FORM_REDIRECT, Astro.site ?? 'https://jb-instalaterstvi.netlify.app').toString()
 ---
 <section id="kontakt" class="py-16 sm:py-20 bg-brand-700 text-white">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 grid gap-10 lg:grid-cols-2 items-start">
@@ -45,6 +46,8 @@ import { SITE, WEB3FORMS_KEY } from '../consts'
     >
       <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
       <input type="hidden" name="subject" value={`Nová poptávka – ${SITE.name}`} />
+      <input type="hidden" name="from_name" value={SITE.name} />
+      <input type="hidden" name="redirect" value={redirectURL} />
       <input type="text" name="humbug" class="absolute -left-[9999px]" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
       <h3 class="text-xl font-semibold text-slate-900">Poptávka</h3>
